@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Document Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- PDF.js (stable non-module build for local file usage) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <!-- Tesseract.js for client-side OCR (images) -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <!-- docx parser -->
+    <script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Legal Document Analyzer</h1>
+        <p>Upload a legal document to simplify language, extract key clauses, and summarize.</p>
+    </header>
+
+    <main>
+        <section class="uploader">
+            <label for="fileInput" class="file-label">Choose document (TXT, DOCX, PDF, or Image: PNG/JPG/WEBP)</label>
+            <input id="fileInput" type="file" accept=".txt,.docx,.pdf,.png,.jpg,.jpeg,.webp,.bmp" />
+
+            <div class="options">
+                <label><input type="checkbox" id="optSimplify" checked /> Simplify language</label>
+                <label><input type="checkbox" id="optClauses" checked /> Extract clauses</label>
+                <label><input type="checkbox" id="optSummary" checked /> Summarize</label>
+                <label class="reduce-motion"><input type="checkbox" id="reduceMotion" /> Reduce motion</label>
+            </div>
+
+            <div class="api-config">
+                <label for="apiKey">API Key (optional - for better simplification):</label>
+                <input type="password" id="apiKey" placeholder="Enter your OpenAI API key for AI-powered simplification" />
+                <small>Get a free API key at <a href="https://platform.openai.com/api-keys" target="_blank">OpenAI Platform</a>. Without an API key, basic rule-based simplification will be used.</small>
+            </div>
+
+            <button id="analyzeBtn" disabled>Analyze</button>
+        </section>
+
+        <section class="panels">
+            <div class="panel">
+                <h2>Original Text</h2>
+                <textarea id="originalText" readonly></textarea>
+            </div>
+
+            <div class="panel">
+                <h2>Results</h2>
+                <div id="results">
+                    <div class="result-block" id="simplifiedBlock" hidden>
+                        <h3>Plain-Language Rewrite</h3>
+                        <textarea id="simplifiedText" readonly></textarea>
+                        <div class="actions">
+                            <button id="downloadSimplified" disabled>Download Simplified</button>
+                        </div>
+                    </div>
+
+                    <div class="result-block" id="clausesBlock" hidden>
+                        <h3>Key Clauses</h3>
+                        <ul id="clausesList"></ul>
+                    </div>
+
+                    <div class="result-block" id="summaryBlock" hidden>
+                        <h3>Summary</h3>
+                        <p id="summaryText"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chatbot Section -->
+        <section class="chatbot-section">
+            <div class="chatbot-container">
+                <div class="chatbot-header">
+                    <h3>Legal Assistant Chatbot</h3>
+                    <div class="chatbot-controls">
+                        <label class="ai-toggle"><input type="checkbox" id="useAI" /> Use AI replies</label>
+                        <button id="clearChat" class="toggle-btn">Clear</button>
+                        <button id="toggleChatbot" class="toggle-btn">💬</button>
+                    </div>
+                </div>
+                <div id="chatbot" class="chatbot hidden">
+                    <div id="chatSuggestions" class="chat-suggestions"></div>
+                    <div id="chatMessages" class="chat-messages"></div>
+                    <div id="typingIndicator" class="typing-indicator hidden">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <div class="chat-input-container">
+                        <input type="text" id="chatInput" placeholder="Ask me about your legal document or how to use this tool..." />
+                        <button id="sendMessage" class="send-btn">Send</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <small>All processing is done in your browser. No data leaves your device.</small>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+
